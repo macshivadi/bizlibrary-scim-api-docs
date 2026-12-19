@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BizLibrary SCIM API v1.2 Documentation</title>
+  <meta name="description" content="BizLibrary SCIM API v1.2 developer documentation, generated from the live production OpenAPI spec: Users, Groups, Training History, discovery endpoints, and OAuth routes.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://macshivadi.github.io/bizlibrary-redesign-v3/developers/" aria-label="BizLibrary Developers Hub"><img src="assets/bzl-wordmark.svg" alt="BizLibrary" width="140" height="24"></a>
+    <span class="ver-pill">SCIM API v1.2</span>
+    <nav class="topnav" aria-label="Documentation">
+      <a href="#overview">Overview</a>
+      <a href="#authentication">Authentication</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="#schemas">Schemas</a>
+    </nav>
+    <div class="top-actions">
+      <a class="sib-link" href="https://macshivadi.github.io/bizlibrary-content-api-docs/">Content API v1.1 <span aria-hidden="true">↗</span></a>
+      <a class="sib-link" href="https://macshivadi.github.io/bizlibrary-redesign-v3/developers/">V3 Developers Hub</a>
+      <a class="btn" href="https://macshivadi.github.io/bizlibrary-redesign-v3/demo.html">Request API Access</a>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Open endpoint navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="overview">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow-pill"><span class="pulse"></span>SCIM 2.0 · OpenAPI Live Production Spec</span>
+      <h1>BizLibrary SCIM API <span class="v">v1.2</span></h1>
+      <p class="lede">Provision and sync <b>Users</b>, <b>Groups</b> and <b>Training History</b> with BizLibrary over SCIM 2.0. Every endpoint, parameter, request example and schema below is generated from the live production OpenAPI document.</p>
+      <div class="base-row">
+        <span class="base-label">Base URL</span>
+        <code id="baseUrl">{{BASE_URL}}</code>
+        <button type="button" class="copy" data-copy-base>Copy</button>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>x-api-key</b> header</span>
+        <span class="badge"><b>OAuth Bearer</b> on <code>/oauth/…</code> routes</span>
+        <span class="badge count"><b>{{OP_COUNT}}</b> endpoints</span>
+        <span class="badge count"><b>{{SCHEMA_COUNT}}</b> schemas</span>
+      </div>
+      <div class="hero-links">
+        <a class="btn ghost" href="https://scim-api.bizlibrary.com/prod/about/index.html?urls.primaryName=scim-api-dev" target="_blank" rel="noopener">Open Live Swagger UI <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="scim-api-v1.2-openapi.json" download>Download OpenAPI JSON</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc-bar"><span></span><span></span><span></span><em>scim · v2</em></div>
+      <pre><code><span class="c-m">GET</span> /{billing_id}/scim/v2/<span class="c-k">users</span>
+<span class="c-h">x-api-key:</span> ••••••••••••••••
+
+<span class="c-m">POST</span> /{billing_id}/scim/v2/<span class="c-k">traininghistory</span>/.search
+<span class="c-h">x-api-key:</span> ••••••••••••••••
+
+<span class="c-m">PATCH</span> /{billing_id}/scim/v2/oauth/<span class="c-k">users</span>/{id}
+<span class="c-h">Authorization:</span> Bearer ••••••••••••</code></pre>
+      <div class="hc-foot"><span>Users</span><span>Groups</span><span>Training History</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Endpoint navigation">
+    <div class="side-top">
+      <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg><input type="search" id="filter" placeholder="Filter endpoints…" autocomplete="off" aria-label="Filter endpoints"></label>
+      <button type="button" class="icon-btn close-drawer" id="closeDrawer" aria-label="Close navigation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </div>
+    <nav class="side-nav" id="sideNav">
+{{SIDEBAR}}
+      <p class="no-results" id="noResults" hidden>No endpoints match your filter.</p>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="ref" id="main">
+    <section class="doc-card" id="getting-started">
+      <span class="eyebrow">Getting started</span>
+      <h2>SCIM 2.0 provisioning for Users, Groups &amp; Training History</h2>
+      <p>Every route in this reference is generated from the live production OpenAPI document (<code>scim-api-prod-swagger.json</code>, OpenAPI 3.0.1, version 1.2). Paths are relative to the base URL <code>{{BASE_URL}}</code> and begin with your <code>{billing_id}</code>.</p>
+      <div class="steps">
+        <div class="step"><b>1</b><div><strong>Get credentials</strong><p>Request API access to receive your <code>billing_id</code> and credentials.</p></div></div>
+        <div class="step"><b>2</b><div><strong>Pick an auth route</strong><p>Send <code>x-api-key</code> on standard routes, or an OAuth Bearer token on <code>/oauth/…</code> routes.</p></div></div>
+        <div class="step"><b>3</b><div><strong>Discover</strong><p>Call <code>ResourceTypes</code>, <code>Schemas</code> and <code>ServiceProviderConfig</code> to confirm what the provider supports.</p></div></div>
+        <div class="step"><b>4</b><div><strong>Provision</strong><p>List, create, search, replace and patch <code>users</code> and <code>groups</code>; query <code>traininghistory</code> with <code>POST …/.search</code>.</p></div></div>
+      </div>
+    </section>
+
+    <section class="doc-card" id="authentication">
+      <div class="auth-head">
+        <div><span class="eyebrow">Authentication</span><h2>Two ways to authorize</h2></div>
+        <div class="seg" role="group" aria-label="Authentication mode">
+          <button type="button" class="seg-btn on" data-auth-mode="apikey" aria-pressed="true">x-api-key</button>
+          <button type="button" class="seg-btn" data-auth-mode="oauth" aria-pressed="false">OAuth Bearer</button>
+        </div>
+      </div>
+      <div class="auth-grid">
+        <div class="auth-opt" data-auth-card="apikey">
+          <h3><span class="auth-badge">x-api-key</span></h3>
+          <p>SCIM paths use the <code>x-api-key</code> header for authorization.</p>
+          <pre class="json light"><code>x-api-key: YOUR_API_KEY</code></pre>
+          <p class="small">Routes: <code>/{billing_id}/scim/v2/…</code></p>
+        </div>
+        <div class="auth-opt" data-auth-card="oauth">
+          <h3><span class="auth-badge oauth">Authorization</span></h3>
+          <p>SCIM with OAuth routes use an OAuth Bearer token in the <code>Authorization</code> header. Use these routes if working with OKTA.</p>
+          <pre class="json light"><code>Authorization: Bearer YOUR_OAUTH_TOKEN</code></pre>
+          <p class="small">Routes: <code>/{billing_id}/scim/v2/oauth/…</code></p>
+        </div>
+      </div>
+      <p class="small muted">Switching the mode updates every code snippet on this page and highlights the matching route family in the sidebar.</p>
+    </section>
+
+    <section class="doc-card" id="resources">
+      <span class="eyebrow">Supported resources</span>
+      <h2>Resource types</h2>
+      <div class="res-grid">
+        <div class="res"><code>users</code><p>List, create, read, replace (PUT) and patch users.</p></div>
+        <div class="res"><code>groups</code><p>List, create, read, replace (PUT) and patch groups.</p></div>
+        <div class="res"><code>traininghistory</code><p>Currently only supported with the <code>POST</code> method under the <code>/.search</code> route.</p></div>
+      </div>
+    </section>
+
+    <div id="endpoints" class="anchor-target"></div>
+{{ENDPOINTS}}
+
+    <div class="tag-head" id="schemas"><span class="eyebrow">Reference</span><h2>Data Models / Schemas</h2><p class="tag-desc">All {{SCHEMA_COUNT}} model definitions parsed from <code>components.schemas</code> in the live OpenAPI spec.</p></div>
+{{SCHEMAS}}
+  </main>
+
+  <aside class="console" id="console" aria-label="Code console">
+    <div class="console-in">
+      <div class="con-head">
+        <div class="con-ep"><span class="m" id="conMethod">GET</span><code id="conPath"></code></div>
+        <button type="button" class="icon-btn con-close" id="closeConsole" aria-label="Close code console"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+      <div class="con-toolbar">
+        <div class="lang-tabs" role="tablist" aria-label="Language">
+          <button type="button" class="lang on" data-lang="curl" role="tab" aria-selected="true">cURL</button>
+          <button type="button" class="lang" data-lang="csharp" role="tab" aria-selected="false">C#</button>
+          <button type="button" class="lang" data-lang="node" role="tab" aria-selected="false">Node.js</button>
+          <button type="button" class="lang" data-lang="python" role="tab" aria-selected="false">Python</button>
+        </div>
+        <div class="seg dark" role="group" aria-label="Authentication mode">
+          <button type="button" class="seg-btn on" data-auth-mode="apikey" aria-pressed="true">x-api-key</button>
+          <button type="button" class="seg-btn" data-auth-mode="oauth" aria-pressed="false">OAuth</button>
+        </div>
+      </div>
+      <div class="family" id="familyNote"></div>
+      <div class="code-wrap">
+        <button type="button" class="copy dark" id="copySnippet">Copy</button>
+        <pre class="code" id="snippet"><code></code></pre>
+      </div>
+      <div class="resp-head"><span>Response preview</span><span class="resp-code" id="respCode">200</span><select id="respEx" aria-label="Response example"></select></div>
+      <pre class="code resp" id="respPreview"><code></code></pre>
+      <p class="con-note">Preview built client-side from the spec. No request is sent.</p>
+    </div>
+  </aside>
+</div>
+
+<button type="button" class="fab" id="openConsole">Code &amp; response</button>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/bzl-wordmark.svg" alt="BizLibrary" width="140" height="24">
+        <p>Developer documentation for BizLibrary SCIM API v1.2, generated from the live production OpenAPI spec and styled to match the V3 Interactive Daylight Enterprise preview.</p>
+      </div>
+      <div class="footer-col"><h4>This reference</h4><a href="#overview">Overview</a><a href="#authentication">Authentication</a><a href="#endpoints">Endpoints</a><a href="#schemas">Schemas</a><a href="scim-api-v1.2-openapi.json" download>OpenAPI JSON</a></div>
+      <div class="footer-col"><h4>Developer APIs</h4><a href="https://macshivadi.github.io/bizlibrary-redesign-v3/developers/">V3 Developers Hub</a><a href="https://macshivadi.github.io/bizlibrary-content-api-docs/">Content API v1.1 Docs</a><a href="https://scim-api.bizlibrary.com/prod/about/index.html?urls.primaryName=scim-api-dev" target="_blank" rel="noopener">Live SCIM Swagger UI</a></div>
+      <div class="footer-col"><h4>BizLibrary</h4><a href="https://macshivadi.github.io/bizlibrary-redesign-v3/">V3 Website Preview</a><a href="https://macshivadi.github.io/bizlibrary-redesign-v3/demo.html">Request API Access</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 BizLibrary · All rights reserved.</span><span>SCIM API v1.2 · OpenAPI 3.0.1</span></div>
+  </div>
+</footer>
+
+<script type="application/json" id="spec-data">{{CLIENT_DATA}}</script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,2429 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "BizLibrary SCIM API",
+    "description": "Official documentation for BizLibrary’s SCIM API. Click the \\\"Authorize\\\" button and enter your API Keys into the fields, then click \\\"Authorize\\\".",
+    "version": "1.2"
+  },
+  "servers": [
+    {
+      "url": "https://scim-api.bizlibrary.com/prod"
+    }
+  ],
+  "tags": [
+    {
+      "name": "SCIM Representation",
+      "description": "SCIM Representation includes schema, configuration and resource types"
+    },
+    {
+      "name": "SCIM",
+      "description": "SCIM paths use x-api-header for authorization. They can look up `users`, `groups`, and `training history`. Currently, `training history` is only supported with the `POST` method under the `/.search` route."
+    },
+    {
+      "name": "OAuth Representation",
+      "description": "This is the same as the SCIM Representation but using different route paths with an OAuth Bearer Token for authorization."
+    },
+    {
+      "name": "OAuth",
+      "description": "SCIM with Oauth routes. Uses an OAuth Bearer Token for authorization. Use these routes if working with OKTA."
+    }
+  ],
+  "paths": {
+    "/{billing_id}/scim/v2/ResourceTypes": {
+      "get": {
+        "tags": [
+          "SCIM Representation"
+        ],
+        "description": "Returns supported resource types (Users, Groups, and Training History).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulResourceTypes"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/Schemas": {
+      "get": {
+        "tags": [
+          "SCIM Representation"
+        ],
+        "description": "Returns a SCIM schema for the fixed service provider.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulSchemas"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/ServiceProviderConfig": {
+      "get": {
+        "tags": [
+          "SCIM Representation"
+        ],
+        "description": "SCIM service provider configuration",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulConfig"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/{resource_type}": {
+      "get": {
+        "tags": [
+          "SCIM"
+        ],
+        "description": "### Gets a list of users or groups base on the provided billing_id  \n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupPlural"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "SCIM"
+        ],
+        "description": "### Creates a user/group\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "requestBody": {
+          "description": "Choose examples based on the resource type",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/UserReq"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GroupReq"
+                  }
+                ]
+              },
+              "examples": {
+                "User Request": {
+                  "$ref": "#/components/examples/UserReq"
+                },
+                "Groups Request": {
+                  "$ref": "#/components/examples/GroupReq"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/{resource_type}/.search": {
+      "post": {
+        "tags": [
+          "SCIM"
+        ],
+        "description": "Gets a list of users/groups/training history according to the provided `resource_type`.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type_th"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/filteringBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupPlural"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/{resource_type}/{id}": {
+      "get": {
+        "tags": [
+          "SCIM"
+        ],
+        "description": "Gets details for a user/group based on user/group ID.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_group_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "SCIM"
+        ],
+        "description": "Updates a user/group based on user/group ID.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_group_id"
+          }
+        ],
+        "requestBody": {
+          "description": "Select below examples based on `resource_type` to create a request body template.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "$ref": "#/components/schemas/Replace"
+              },
+              "examples": {
+                "Users Request": {
+                  "$ref": "#/components/examples/PutUserReq"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "SCIM"
+        ],
+        "description": "### Updates a user/group based on user/group ID.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_group_id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "text/plain": {
+              "schema": {
+                "$ref": "#/components/schemas/Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/oauth/ResourceTypes": {
+      "get": {
+        "tags": [
+          "OAuth Representation"
+        ],
+        "description": "Returns supported resource types (Users/Groups/Training History).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulResourceTypes"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/oauth/Schemas": {
+      "get": {
+        "tags": [
+          "OAuth Representation"
+        ],
+        "description": "Returns a SCIM schema for the fixed service provider.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulSchemas"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/oauth/ServiceProviderConfig": {
+      "get": {
+        "tags": [
+          "OAuth Representation"
+        ],
+        "description": "SCIM service provider configuration",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulConfig"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/oauth/{resource_type}": {
+      "get": {
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Gets a list of users or groups based on the provided billing_id",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupPlural"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "OAuth"
+        ],
+        "description": "### Creates users/groups.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "requestBody": {
+          "description": "### Choose examples based on the resource type\n",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/UserReq"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GroupReq"
+                  }
+                ]
+              },
+              "examples": {
+                "Users Request": {
+                  "$ref": "#/components/examples/UserReq"
+                },
+                "Groups Request": {
+                  "$ref": "#/components/examples/GroupReq"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupPlural"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/oauth/{resource_type}/.search": {
+      "post": {
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Gets a list of users/groups/training history according to the provided resource type.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type_th"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/filteringBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupPlural"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      }
+    },
+    "/{billing_id}/scim/v2/oauth/{resource_type}/{id}": {
+      "get": {
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Gets details for a user/group based on user/group ID.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_group_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Updates users/groups based on user/group ID.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_group_id"
+          }
+        ],
+        "requestBody": {
+          "description": "Select below examples based on `resource_type` to create a request body template.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "$ref": "#/components/schemas/Replace"
+              },
+              "examples": {
+                "Users Request": {
+                  "$ref": "#/components/examples/PutUserReq"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "OAuth"
+        ],
+        "description": "### Updates a user/group based on user/group ID.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/resource_type"
+          },
+          {
+            "$ref": "#/components/parameters/billing_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_group_id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "text/plain": {
+              "schema": {
+                "$ref": "#/components/schemas/Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/successfulUserGroupSingular"
+          }
+        },
+        "security": [
+          {
+            "oauthAuthorizer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResourceTypes": {
+        "type": "string",
+        "enum": [
+          "users",
+          "groups"
+        ]
+      },
+      "ResourceTypeWithTH": {
+        "type": "string",
+        "enum": [
+          "users",
+          "groups",
+          "traininghistory"
+        ]
+      },
+      "ResourceTypesRes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "schemas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "schema": {
+              "type": "string"
+            },
+            "schemaExtensions": {
+              "type": "string"
+            },
+            "meta": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "resourceType": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SchemasRes": {
+        "type": "object",
+        "properties": {
+          "totalResults": {
+            "type": "string"
+          },
+          "itemsPerPage": {
+            "type": "string"
+          },
+          "startIndex": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "string"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schemas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "multiValued": {
+                        "type": "boolean"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "caseExact": {
+                        "type": "boolean"
+                      },
+                      "mutability": {
+                        "type": "string"
+                      },
+                      "returned": {
+                        "type": "string"
+                      },
+                      "uniqueness": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resourceType": {
+                  "type": "string",
+                  "example": "The name of the resource type of the resource."
+                },
+                "location": {
+                  "type": "string",
+                  "example": "The URI of the resource being returned."
+                }
+              }
+            }
+          }
+        }
+      },
+      "ConfigRes": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "documentationUri": {
+            "type": "string"
+          },
+          "patch": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              }
+            }
+          },
+          "bulk": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              },
+              "maxOperations": {
+                "type": "integer"
+              },
+              "maxPayloadSize": {
+                "type": "integer"
+              }
+            }
+          },
+          "filter": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              },
+              "maxResults": {
+                "type": "integer"
+              }
+            }
+          },
+          "changePassword": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              }
+            }
+          },
+          "sort": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              }
+            }
+          },
+          "etag": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              }
+            }
+          },
+          "authenticationSchemes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "documentationUri": {
+                  "type": "string"
+                },
+                "specUri": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "example": "The URI of the resource being returned."
+                },
+                "resourceType": {
+                  "type": "string",
+                  "example": "The name of the resource type of the resource."
+                },
+                "created": {
+                  "type": "string",
+                  "example": "The DateTime that the resource was added to the service provider."
+                },
+                "lastModified": {
+                  "type": "string",
+                  "example": "The most recent DateTime that the details of this resource were updated at the service provider."
+                },
+                "version": {
+                  "type": "string",
+                  "example": "The version of the resource being returned."
+                }
+              }
+            }
+          }
+        }
+      },
+      "UsersRes": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "response schema"
+            }
+          },
+          "totalResults": {
+            "type": "string",
+            "example": "Total results"
+          },
+          "itemsPerPage": {
+            "type": "string",
+            "example": "items per page"
+          },
+          "startIndex": {
+            "type": "string",
+            "example": "start index"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schemas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "User resource schemas"
+                  }
+                },
+                "id": {
+                  "type": "string",
+                  "example": "A unique identifier defined by the service provider."
+                },
+                "externalId": {
+                  "type": "string",
+                  "example": "A String that is an identifier for the resource as defined by the provisioning client."
+                },
+                "userName": {
+                  "type": "string",
+                  "example": "Unique identifier for the user."
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "givenName": {
+                      "type": "string",
+                      "example": "The given name of the User, or first name."
+                    },
+                    "middleName": {
+                      "type": "string",
+                      "example": "The middle name(s) of the User."
+                    },
+                    "familyName": {
+                      "type": "string",
+                      "example": "The family name of the User, or last name."
+                    }
+                  }
+                },
+                "displayName": {
+                  "type": "string",
+                  "example": "The name of the user, suitable for display to end-users."
+                },
+                "active": {
+                  "type": "boolean",
+                  "example": "A Boolean value indicating the user's administrative status."
+                },
+                "addresses": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "Type of address (e.g. work/home)"
+                      },
+                      "streetAddress": {
+                        "type": "string",
+                        "example": "The full street address component."
+                      },
+                      "locality": {
+                        "type": "string",
+                        "example": "The city or locality component."
+                      },
+                      "region": {
+                        "type": "string",
+                        "example": "The state or region component."
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "example": "The zip code or postal code component."
+                      },
+                      "country": {
+                        "type": "string",
+                        "example": "The country name component."
+                      },
+                      "primary": {
+                        "type": "boolean",
+                        "example": "A Boolean value that specifies whether or not the address is primary."
+                      }
+                    }
+                  }
+                },
+                "emails": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "Type of email (e.g. work/home)"
+                      },
+                      "value": {
+                        "type": "string",
+                        "example": "Email addresses for the User."
+                      },
+                      "primary": {
+                        "type": "boolean",
+                        "example": "A Boolean value that specifies whether or not the email is primary."
+                      }
+                    }
+                  }
+                },
+                "phoneNumbers": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "Type of phone number (e.g. work/home)"
+                      },
+                      "value": {
+                        "type": "string",
+                        "example": "Phone numbers for the user."
+                      },
+                      "primary": {
+                        "type": "boolean",
+                        "example": "A Boolean value that specifies whether or not the phone number is primary."
+                      }
+                    }
+                  }
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Identifies the name user title."
+                },
+                "organization": {
+                  "type": "string",
+                  "example": "Identifies the name of an organization."
+                },
+                "department": {
+                  "type": "string",
+                  "example": "Identifies the name of a department."
+                },
+                "jobCode": {
+                  "type": "string",
+                  "example": "The unique String associated with the job of the user(s)."
+                },
+                "hireDate": {
+                  "type": "string",
+                  "example": "Hire date or association start date with an organization."
+                },
+                "employeeNumber": {
+                  "type": "string",
+                  "example": "A string identifier assigned to a person, based on order of hire or start of association with an organization."
+                },
+                "costCenter": {
+                  "type": "string",
+                  "example": "Identifies the name of a cost center."
+                },
+                "division": {
+                  "type": "string",
+                  "example": "Identifies the name of a division."
+                },
+                "billingId": {
+                  "type": "string",
+                  "example": "User's billing id."
+                },
+                "manager": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "example": "The unique ID of the SCIM resource representing the user's manager."
+                    },
+                    "$ref": {
+                      "type": "string",
+                      "example": "The URI of the SCIM resource representing the User's manager."
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "example": "The displayName of the user's manager."
+                    }
+                  }
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "example": "The unique identifier of group to which the user belongs."
+                      },
+                      "display": {
+                        "type": "string",
+                        "example": "A human-readable name for the Group."
+                      }
+                    }
+                  }
+                },
+                "meta": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "resourceType": {
+                        "type": "string",
+                        "example": "The name of the resource type of the resource."
+                      },
+                      "created": {
+                        "type": "string",
+                        "example": "The DateTime that the resource was added to the service provider."
+                      },
+                      "lastModified": {
+                        "type": "string",
+                        "example": "The most recent DateTime that the details of this resource were updated at the service provider."
+                      },
+                      "location": {
+                        "type": "string",
+                        "example": "The URI of the resource being returned."
+                      },
+                      "version": {
+                        "type": "string",
+                        "example": "The version of the resource being returned."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "UserRes": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "User resource schemas"
+            }
+          },
+          "id": {
+            "type": "string",
+            "example": "A unique identifier defined by the service provider, generally the user ID or group ID."
+          },
+          "externalId": {
+            "type": "string",
+            "example": "A String that is a unique identifier for the resource as defined by the provisioning client."
+          },
+          "userName": {
+            "type": "string",
+            "example": "Unique identifier for the user."
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "givenName": {
+                "type": "string",
+                "example": "The given name of the User, or first name."
+              },
+              "middleName": {
+                "type": "string",
+                "example": "The middle name(s) of the User."
+              },
+              "familyName": {
+                "type": "string",
+                "example": "The family name of the User, or last name."
+              }
+            }
+          },
+          "displayName": {
+            "type": "string",
+            "example": "The name of the user, suitable for display to end-users."
+          },
+          "active": {
+            "type": "boolean",
+            "example": "A Boolean value indicating the User's administrative status."
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "Type of address (e.g. work/home)"
+                },
+                "streetAddress": {
+                  "type": "string",
+                  "example": "The full street address component."
+                },
+                "locality": {
+                  "type": "string",
+                  "example": "The city or locality component."
+                },
+                "region": {
+                  "type": "string",
+                  "example": "The state or region component."
+                },
+                "postalCode": {
+                  "type": "string",
+                  "example": "The zip code or postal code component."
+                },
+                "country": {
+                  "type": "string",
+                  "example": "The country name component."
+                },
+                "primary": {
+                  "type": "boolean",
+                  "example": "A Boolean value that specifies whether or not the address is primary."
+                }
+              }
+            }
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "Type of email (e.g. work/home)"
+                },
+                "value": {
+                  "type": "string",
+                  "example": "Email addresses for the User."
+                },
+                "primary": {
+                  "type": "boolean",
+                  "example": "A Boolean value that specifies whether or not the email is primary."
+                }
+              }
+            }
+          },
+          "phoneNumbers": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "Type of phone number (e.g. work/home)"
+                },
+                "value": {
+                  "type": "string",
+                  "example": "Phone numbers for the user."
+                },
+                "primary": {
+                  "type": "boolean",
+                  "example": "A Boolean value that specifies whether or not the phone number is primary."
+                }
+              }
+            }
+          },
+          "title": {
+            "type": "string",
+            "example": "Identifies the name user title."
+          },
+          "organization": {
+            "type": "string",
+            "example": "Identifies the name of an organization."
+          },
+          "department": {
+            "type": "string",
+            "example": "Identifies the name of a department."
+          },
+          "jobCode": {
+            "type": "string",
+            "example": "The unique String associated with the job of the user(s)."
+          },
+          "hireDate": {
+            "type": "string",
+            "example": "Hire date or association date with an organization."
+          },
+          "employeeNumber": {
+            "type": "string",
+            "example": "A string identifier assigned to a person, based on order of hire or start of association with an organization."
+          },
+          "costCenter": {
+            "type": "string",
+            "example": "Identifies the name of a cost center."
+          },
+          "division": {
+            "type": "string",
+            "example": "Identifies the name of a division."
+          },
+          "billingId": {
+            "type": "string",
+            "example": "User's billing id."
+          },
+          "manager": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "The ID of the SCIM resource representing the User's manager."
+              },
+              "$ref": {
+                "type": "string",
+                "example": "The URI of the SCIM resource representing the User's manager."
+              },
+              "displayName": {
+                "type": "string",
+                "example": "The displayName of the user's manager."
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "example": "The unique identifier of group to which the user belongs."
+                },
+                "display": {
+                  "type": "string",
+                  "example": "A human-readable name for the Group."
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resourceType": {
+                  "type": "string",
+                  "example": "The name of the resource type of the resource."
+                },
+                "created": {
+                  "type": "string",
+                  "example": "The DateTime that the resource was added to the service provider."
+                },
+                "lastModified": {
+                  "type": "string",
+                  "example": "The most recent DateTime that the details of this resource were updated at the service provider."
+                },
+                "location": {
+                  "type": "string",
+                  "example": "The URI of the resource being returned."
+                },
+                "version": {
+                  "type": "string",
+                  "example": "The version of the resource being returned."
+                }
+              }
+            }
+          }
+        }
+      },
+      "GroupsRes": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "The response schema"
+            }
+          },
+          "totalResults": {
+            "type": "string",
+            "example": "Total results"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schemas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "User resource schemas"
+                  }
+                },
+                "id": {
+                  "type": "string",
+                  "example": "A unique identifier defined by the service provider."
+                },
+                "displayName": {
+                  "type": "string",
+                  "example": "A human-readable name for the Group."
+                },
+                "Members": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "example": "A unique identifier of member"
+                      },
+                      "display": {
+                        "type": "string",
+                        "example": "A display name of the member."
+                      }
+                    }
+                  }
+                },
+                "meta": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "resourceType": {
+                        "type": "string",
+                        "example": "The name of the resource type of the resource."
+                      },
+                      "created": {
+                        "type": "string",
+                        "example": "The DateTime that the resource was added to the service provider."
+                      },
+                      "lastModified": {
+                        "type": "string",
+                        "example": "The most recent DateTime that the details of this resource were updated at the service provider."
+                      },
+                      "location": {
+                        "type": "string",
+                        "example": "The URI of the resource being returned."
+                      },
+                      "version": {
+                        "type": "string",
+                        "example": "The version of the resource being returned."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "itemsPerPage": {
+            "type": "string",
+            "example": "items per page"
+          },
+          "startIndex": {
+            "type": "string",
+            "example": "start index"
+          }
+        }
+      },
+      "GroupRes": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "response schema"
+            }
+          },
+          "id": {
+            "type": "string",
+            "example": "A unique identifier defined by the service provider."
+          },
+          "displayName": {
+            "type": "string",
+            "example": "A human-readable name for the Group."
+          },
+          "Members": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "example": "A unique identifier of member"
+                },
+                "display": {
+                  "type": "string",
+                  "example": "A display name of the member."
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resourceType": {
+                  "type": "string",
+                  "example": "The name of the resource type of the resource."
+                },
+                "created": {
+                  "type": "string",
+                  "example": "The DateTime that the resource was added to the service provider."
+                },
+                "lastModified": {
+                  "type": "string",
+                  "example": "The most recent DateTime that the details of this resource were updated at the service provider."
+                },
+                "location": {
+                  "type": "string",
+                  "example": "The URI of the resource being returned."
+                },
+                "version": {
+                  "type": "string",
+                  "example": "The version of the resource being returned."
+                }
+              }
+            }
+          },
+          "itemsPerPage": {
+            "type": "string",
+            "example": "items per page"
+          },
+          "startIndex": {
+            "type": "string",
+            "example": "start index"
+          }
+        }
+      },
+      "UserReq": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "urn:ietf:params:scim:schemas:core:2.0:User"
+            }
+          },
+          "userName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "givenName": {
+                "type": "string"
+              },
+              "middleName": {
+                "type": "string"
+              },
+              "familyName": {
+                "type": "string"
+              }
+            }
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "streetAddress": {
+                  "type": "string"
+                },
+                "locality": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "postalCode": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "primary": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "work"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "primary": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "phoneNumbers": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "primary": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+            "type": "object",
+            "properties": {
+              "organization": {
+                "type": "string"
+              },
+              "department": {
+                "type": "string"
+              },
+              "costCenter": {
+                "type": "string"
+              },
+              "division": {
+                "type": "string"
+              },
+              "employeeNumber": {
+                "type": "string"
+              },
+              "manager": {
+                "type": "object",
+                  "properties": {
+                    "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "jobCode": {
+            "type": "string"
+          },
+          "hireDate": {
+            "type": "string"
+          },
+          "billingId": {
+            "type": "string"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "GroupReq": {
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "urn:ietf:params:scim:schemas:core:2.0:Group"
+            }
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "Members": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Search": {
+        "required": [
+          "schemas"
+        ],
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filter": {
+            "type": "string"
+          },
+          "startIndex": {
+            "type": "number"
+          },
+          "itemsPerPage": {
+            "type": "number"
+          }
+        }
+      },
+      "Create": {
+        "required": [
+          "emails",
+          "name",
+          "schemas",
+          "userName"
+        ],
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "urn:ietf:params:scim:schemas:core:2.0:User"
+            }
+          },
+          "userName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "givenName": {
+                "type": "string"
+              },
+              "familyName": {
+                "type": "string"
+              }
+            }
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "primary": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "value": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "work"
+                }
+              }
+            }
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "Replace": {
+        "required": [
+          "schemas"
+        ],
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "urn:ietf:params:scim:schemas:core:2.0:User"
+            }
+          },
+          "externalId": {
+            "type": "string",
+            "example": ""
+          },
+          "userName": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Update": {
+        "required": [
+          "schemas"
+        ],
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+            }
+          },
+          "Operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "description": "name of the object",
+                  "example": "replace"
+                },
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "active": {
+                      "type": "boolean",
+                      "description": "name of the object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "ResourceTypesRes": {
+        "value": [
+          {
+            "schemas": [
+              "A collection of attribute definitions that describe the contents of an entire or partial resource, e.g., `urn:ietf:params:scim:schemas:core:2.0:User`."
+            ],
+            "id": "A unique identifier for a SCIM resource e.g. User/Group/Training History",
+            "name": "User/Group",
+            "endpoint": "An endpoint for a service provider is a defined base path relative to the service provider's Base URI",
+            "description": "The resource type's human-readable description.",
+            "schema": "Array of Strings containing URIs that are used to indicate the namespaces of the SCIM schemas",
+            "schemaExtensions": "Schema extension URI. This avoids attribute name conflicts that may arise due to conflicts from separate schema extensions.",
+            "meta": [
+              {
+                "resourceType": "The name of the resource type of the resource.",
+                "location": "The URI of the resource being returned."
+              }
+            ]
+          }
+        ]
+      },
+      "SchemasRes": {
+        "value": {
+          "totalResults": "totalResults",
+          "itemsPerPage": "items per page",
+          "startIndex": "start index",
+          "schemas": "response schema",
+          "resources": [
+            {
+              "schemas": "A collection of attribute definitions that describe the contents of an entire or partial resource, e.g., urn:ietf:params:scim:schemas:core:2.0:User.",
+              "id": "The unique URI of the schema",
+              "name": "The schema's human-readable name, e.g., user or group",
+              "description": "The schema's human-readable description",
+              "attributes": [
+                {
+                  "name": "The attribute's name.",
+                  "type": "The attribute's data type.",
+                  "multiValued": "A Boolean value indicating the attribute's plurality.",
+                  "description": "The attribute's human-readable description.",
+                  "required": "A Boolean value that specifies whether or not the attribute is required.",
+                  "caseExact": "A Boolean value that specifies whether or not a string attribute is case sensitive.",
+                  "mutability": "A single keyword indicating the circumstances under which the value of the attribute can be (re)defined. (e.g. readOnly/ readWrite/immutable/writeOnly)",
+                  "returned": "A single keyword that indicates when an attribute and associated values are returned in response.(e.g. always/ never/default/request)",
+                  "uniqueness": "A single keyword value that specifies how the service provider enforces uniqueness of attribute values.(e.g. none/server/ global )"
+                }
+              ]
+            }
+          ],
+          "meta": [
+            {
+              "resourceType": "The name of the resource type of the resource.",
+              "location": "The URI of the resource being returned."
+            }
+          ]
+        }
+      },
+      "ConfigRes": {
+        "value": {
+          "schemas": [
+            "response schema"
+          ],
+          "documentationUri": "An HTTP-addressable URL pointing to the service provider's human-consumable help documentation.",
+          "patch": {
+            "supported": "A Boolean value specifying whether or not patch is supported."
+          },
+          "bulk": {
+            "supported": "A Boolean value specifying whether or not bulk is supported.",
+            "maxOperations": "An integer value specifying the maximum number of operations.",
+            "maxPayloadSize": "An integer value specifying the maximum payload size in bytes."
+          },
+          "filter": {
+            "supported": "A Boolean value specifying whether or not filter is supported.",
+            "maxResults": "An integer value specifying the maximum number of resources returned in a response."
+          },
+          "changePassword": {
+            "supported": "A Boolean value specifying whether or not changing a password is supported."
+          },
+          "sort": {
+            "supported": "A Boolean value specifying whether or not sorting is supported."
+          },
+          "etag": {
+            "supported": "A Boolean value specifying whether or not eTag is supported."
+          },
+          "authenticationSchemes": [
+            {
+              "name": "The common authentication scheme name",
+              "description": "A description of the authentication scheme.",
+              "documentationUri": "An HTTP-addressable URL pointing to the authentication scheme's usage documentation.",
+              "specUri": "An HTTP-addressable URL pointing to the authentication scheme's specification.",
+              "type": "The authentication scheme, e.g., HTTP Basic, oauth, oauth2, oauthbearertoken, httpbasic, and httpdigest."
+            }
+          ],
+          "meta": [
+            {
+              "location": "The URI of the resource being returned.",
+              "resourceType": "The name of the resource type of the resource.",
+              "created": "The DateTime that the resource was added to the service provider.",
+              "lastModified": "The most recent DateTime that the details of this resource were updated at the service provider.",
+              "version": "The version of the resource being returned."
+            }
+          ]
+        }
+      },
+      "SearchUserReq": {
+        "value": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "filter": "active eq 1 and company eq \"Bizlibrary\"",
+          "sortBy": "familyName",
+          "sortOrder": "descending",
+          "startIndex": 1,
+          "count": 10
+        }
+      },
+      "SearchGroupReq": {
+        "value": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "filter": "id eq \"string\"",
+          "startIndex": 1,
+          "count": 10
+        }
+      },
+      "SearchTHReq": {
+        "value": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:TrainingHistory"
+          ],
+          "filter": "activityStatusStart eq \"2022-04-21\"",
+          "sortBy": "familyName",
+          "sortOrder": "descending",
+          "startIndex": 1,
+          "count": 10
+        }
+      },
+      "UserReq": {
+        "value": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "userName": "string",
+          "name": {
+            "givenName": "string",
+            "middleName": "string",
+            "familyName": "string"
+          },
+          "active": true,
+          "externalId": "string",
+          "addresses": [
+            {
+              "type": "work",
+              "streetAddress": "string",
+              "locality": "string",
+              "region": "string",
+              "postalCode": "string",
+              "country": "string",
+              "primary": true
+            }
+          ],
+          "emails": [
+            {
+              "type": "work",
+              "value": "string",
+              "primary": true
+            }
+          ],
+          "phoneNumbers": [
+            {
+              "type": "work",
+              "value": "string",
+              "primary": true
+            }
+          ],
+          "title": "string",
+          "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+            "organization": "string",
+            "department": "string",
+            "costCenter": "string",
+            "division": "string",
+            "employeeNumber": "string",
+            "manager": {
+              "value": "string"
+            }
+          },
+          "jobCode": "string",
+          "hireDate": "string",
+          "billingId": "string",
+          "groups": [
+            {
+              "value": "string"
+            }
+          ]
+        }
+      },
+      "GroupReq": {
+        "value": {
+          "schemas": "urn:ietf:params:scim:schemas:core:2.0:Group",
+          "externalId": "",
+          "displayName": "",
+          "Members": [
+            {
+              "value": ""
+            }
+          ]
+        }
+      },
+      "PutUserReq": {
+        "value": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "name": {
+            "givenName": "string",
+            "middleName": "string",
+            "familyName": "string"
+          },
+          "active": false
+        }
+      },
+      "PatchUserReq": {
+        "value": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "userName": "string",
+          "name": {
+            "givenName": "string",
+            "middleName": "string",
+            "familyName": "string"
+          },
+          "active": true,
+          "externalId": "string"
+        }
+      },
+      "UsersRes": {
+        "value": {
+          "schemas": [
+            "response schema"
+          ],
+          "totalResults": "Total results",
+          "itemsPerPage": "items per page",
+          "startIndex": "start index",
+          "resources": [
+            {
+              "id": "A unique identifier defined by the service provider.",
+              "externalId": "A String that is an identifier for the resource as defined by the provisioning client.",
+              "userName": "Unique identifier for the user.",
+              "name": {
+                "givenName": "The given name of the User, or first name.",
+                "middleName": "The middle name(s) of the User.",
+                "familyName": "The family name of the User, or last name."
+              },
+              "displayName": "The name of the user, suitable for display to end-users.",
+              "active": "A Boolean value indicating the user's administrative status.",
+              "addresses": [
+                {
+                  "type": "Type of address (e.g. work/home)",
+                  "streetAddress": "The full street address component.",
+                  "locality": "The city or locality component.",
+                  "region": "The state or region component.",
+                  "postalCode": "The zip code or postal code component.",
+                  "country": "The country name component.",
+                  "primary": "A Boolean value that specifies whether or not the address is primary."
+                }
+              ],
+              "emails": [
+                {
+                  "type": "Type of email (e.g. work/home)",
+                  "value": "Email addresses for the User.",
+                  "primary": "A Boolean value that specifies whether or not the email is primary."
+                }
+              ],
+              "phoneNumbers": [
+                {
+                  "type": "Type of phone number (e.g. work/home)",
+                  "value": "Phone numbers for the user.",
+                  "primary": "A Boolean value that specifies whether or not the phone number is primary."
+                }
+              ],
+              "title": "Identifies the name user title.",
+              "organization": "Identifies the name of an organization.",
+              "department": "Identifies the name of a department.",
+              "jobCode": "Identifies the code associated with a job.",
+              "hireDate": "Hire date or association start date with an organization.",
+              "employeeNumber": "A string identifier assigned to a person, based on order of hire or association with an organization.",
+              "costCenter": "Identifies the name of a cost center.",
+              "division": "Identifies the name of a division.",
+              "billingId": "User's billing id.",
+              "manager": {
+                "value": "The ID of the SCIM resource representing the user's manager.",
+                "ref": "The URI of the SCIM resource representing the User's manager.",
+                "displayName": "The displayName of the user's manager."
+              },
+              "groups": [
+                {
+                  "value": "The unique identifier of group to which the user belongs.",
+                  "display": "A human-readable name for the Group."
+                }
+              ],
+              "meta": [
+                {
+                  "resourceType": "The name of the resource type of the resource.",
+                  "created": "The DateTime that the resource was added to the service provider.",
+                  "lastModified": "The most recent DateTime that the details of this resource were updated at the service provider.",
+                  "location": "The URI of the resource being returned.",
+                  "version": "The version of the resource being returned."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "UserRes": {
+        "value": {
+          "schemas": "User resource schemas",
+          "id": "A unique identifier defined by the service provider.",
+          "externalId": "A String that is an identifier for the resource as defined by the provisioning client.",
+          "userName": "Unique identifier for the user.",
+          "name": {
+            "givenName": "The given name of the User, or first name.",
+            "middleName": "The middle name(s) of the User.",
+            "familyName": "The family name of the User, or last name."
+          },
+          "displayName": "The name of the user, suitable for display to end-users.",
+          "active": "A Boolean value indicating the user's administrative status.",
+          "addresses": [
+            {
+              "type": "Type of address (e.g. work/home)",
+              "streetAddress": "The full street address component.",
+              "locality": "The city or locality component.",
+              "region": "The state or region component.",
+              "postalCode": "The zip code or postal code component.",
+              "country": "The country name component.",
+              "primary": "A Boolean value that specifies whether or not the address is primary."
+            }
+          ],
+          "emails": [
+            {
+              "type": "Type of email (e.g. work/home)",
+              "value": "Email addresses for the User.",
+              "primary": "A Boolean value that specifies whether or not the email is primary."
+            }
+          ],
+          "phoneNumbers": [
+            {
+              "type": "Type of phone number (e.g. work/home)",
+              "value": "Phone numbers for the user.",
+              "primary": "A Boolean value that specifies whether or not the phone number is primary."
+            }
+          ],
+          "title": "Identifies the name user title.",
+          "organization": "Identifies the name of an organization.",
+          "department": "Identifies the name of a department.",
+          "jobCode": "Identifies the code associated with a job.",
+          "hireDate": "Hire date or association start date with an organization.",
+          "employeeNumber": "A string identifier assigned to a person, based on order of hire or association with an organization.'",
+          "costCenter": "Identifies the name of a cost center.",
+          "division": "Identifies the name of a division.",
+          "billingId": "User's billing id.",
+          "manager": {
+            "value": "The ID of the SCIM resource representing the user's manager.",
+            "ref": "The URI of the SCIM resource representing the User's manager.",
+            "displayName": "The displayName of the user's manager."
+          },
+          "groups": [
+            {
+              "value": "The unique identifier of group to which the user belongs.",
+              "display": "A human-readable name for the Group."
+            }
+          ],
+          "meta": [
+            {
+              "resourceType": "The name of the resource type of the resource.",
+              "created": "The DateTime that the resource was added to the service provider.",
+              "lastModified": "The most recent DateTime that the details of this resource were updated at the service provider.",
+              "location": "The URI of the resource being returned.",
+              "version": "The version of the resource being returned."
+            }
+          ]
+        }
+      },
+      "GroupsRes": {
+        "value": {
+          "schemas": [
+            "response schema"
+          ],
+          "totalResults": "Total results",
+          "resources": [
+            {
+              "schemas": [
+                "User resource schemas"
+              ],
+              "id": "A unique identifier defined by the service provider.",
+              "displayName": "A human-readable name for the Group.",
+              "Members": [
+                {
+                  "value": "A unique identifier of member",
+                  "display": "A display name of the member."
+                }
+              ],
+              "meta": [
+                {
+                  "resourceType": "The name of the resource type of the resource.",
+                  "created": "The DateTime that the resource was added to the service provider.",
+                  "lastModified": "The most recent DateTime that the details of this resource were updated at the service provider.",
+                  "location": "The URI of the resource being returned.",
+                  "version": "The version of the resource being returned."
+                }
+              ]
+            }
+          ],
+          "itemsPerPage": "items per page",
+          "startIndex": "start index"
+        }
+      },
+      "GroupRes": {
+        "value": {
+          "schemas": [
+            "response schema"
+          ],
+          "id": "A unique identifier defined by the service provider.",
+          "displayName": "A human-readable name for the Group.",
+          "Members": [
+            {
+              "value": "A unique identifier of member",
+              "display": "A display name of the member."
+            }
+          ],
+          "meta": [
+            {
+              "resourceType": "The name of the resource type of the resource.",
+              "created": "The DateTime that the resource was added to the service provider.",
+              "lastModified": "The most recent DateTime that the details of this resource were updated at the service provider.",
+              "location": "The URI of the resource being returned.",
+              "version": "The version of the resource being returned."
+            }
+          ],
+          "itemsPerPage": "items per page",
+          "startIndex": "start index"
+        }
+      }
+    },
+    "securitySchemes": {
+      "api_key": {
+        "type": "apiKey",
+        "name": "x-api-key",
+        "in": "header"
+      },
+      "oauthAuthorizer": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header",
+        "x-amazon-apigateway-authtype": "custom"
+      }
+    },
+    "parameters": {
+      "billing_id": {
+        "name": "billing_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "resource_type": {
+        "name": "resource_type",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ResourceTypes"
+        }
+      },
+      "resource_type_th": {
+        "name": "resource_type",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ResourceTypeWithTH"
+        }
+      },
+      "user_group_id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "The user/group sync guid",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "requestBodies": {
+      "filteringBody": {
+        "required": true,
+        "description": "<details> <summary><strong>Available filters for `users`</strong></summary>\nGroupings are for convenience.\n- id (sync guid), externalId, employeeNumber\n- userName, name\n- active (1 for active users, 0 for inactive users)\n- addresses, email, phoneNumber\n- title, organization, department, costCenter, division, jobCode, billingId, manager (as manager's user sync guid)\n- hireDate (in UTC format)\n</details>\n---\n<details> <summary><strong>Available filters for `training history`</strong></summary>\n**Note:** all filters from `users` are also valid for `training history`, with the addition of the filters below. Groupings are for convenience.\n- activitySyncGuid\n- activityType, activityName\n- activityDateTime, activityAvailable, activityStarted, activityDue, activityCompleted, activityExpires, activityStatusStart, activityStatusEnd (all dates must be in UTC format)\n- activityStatus, activityTotalTimeSpent, activityScore\n</details>\n\n---\n<details> <summary><strong>Available filters for `groups`</strong></summary>\n- id (sync guid), externalId, displayName\n</details>\n\n---\n<details> <summary><strong>Available `sortBy` options</strong></summary>\n\nid, externalId, userName, name, active, addresses, email, phoneNumber, title, organization, department, costCenter, division, jobCode, hireDate, employeeNumber, billingId, manager, activitySyncGuid, activityType, activityName, activityDateTime, activityStatus, activityTotalTimeSpent, activityScore, activityAvailable, activityStarted, activityDue, activityCompleted, activityExpires\n</details>\n\n---\n### Available `sortOrder` options are `ascending` and `descending`\n### Select below examples based on `resource_type` to create a request body template\n",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/Search"
+            },
+            "examples": {
+              "Users Request": {
+                "$ref": "#/components/examples/SearchUserReq"
+              },
+              "Training Request": {
+                "$ref": "#/components/examples/SearchTHReq"
+              },
+              "Groups Request": {
+                "$ref": "#/components/examples/SearchGroupReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "successfulUserGroupSingular": {
+        "description": "Success. Returns a single requested user/group.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/UserRes"
+                },
+                {
+                  "$ref": "#/components/schemas/GroupRes"
+                }
+              ]
+            },
+            "examples": {
+              "User Reference": {
+                "$ref": "#/components/examples/UserRes"
+              },
+              "Group Reference": {
+                "$ref": "#/components/examples/GroupRes"
+              }
+            }
+          }
+        }
+      },
+      "successfulUserGroupPlural": {
+        "description": "Success. Returns multiple requested users/groups.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/UsersRes"
+                },
+                {
+                  "$ref": "#/components/schemas/GroupsRes"
+                }
+              ]
+            },
+            "examples": {
+              "Users Reference": {
+                "$ref": "#/components/examples/UsersRes"
+              },
+              "Groups Reference": {
+                "$ref": "#/components/examples/GroupsRes"
+              }
+            }
+          }
+        }
+      },
+      "successfulResourceTypes": {
+        "description": "Success. Returns the available resource types.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResourceTypesRes"
+            },
+            "examples": {
+              "Reference": {
+                "$ref": "#/components/examples/ResourceTypesRes"
+              }
+            }
+          }
+        }
+      },
+      "successfulSchemas": {
+        "description": "Success. Returns the available schemas.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SchemasRes"
+            },
+            "examples": {
+              "Reference": {
+                "$ref": "#/components/examples/SchemasRes"
+              }
+            }
+          }
+        }
+      },
+      "successfulConfig": {
+        "description": "Success. Returns the service provider configuration details.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ConfigRes"
+            },
+            "examples": {
+              "Reference": {
+                "$ref": "#/components/examples/ConfigRes"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
